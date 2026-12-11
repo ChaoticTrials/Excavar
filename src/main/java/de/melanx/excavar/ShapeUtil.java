@@ -6,7 +6,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
 
 public class ShapeUtil {
 
@@ -14,8 +13,8 @@ public class ShapeUtil {
         Type configured = ConfigHandler.allowedBlocks.get();
         return switch(configured) {
             case ALL -> true;
-            case ORES_AND_LOGS -> state.is(Tags.Blocks.ORES) || state.is(BlockTags.LOGS);
-            case ORES -> state.is(Tags.Blocks.ORES);
+            case ORES_AND_LOGS -> state.is(BlockTags.ORES) || state.is(BlockTags.LOGS);
+            case ORES -> state.is(BlockTags.ORES);
             case LOGS -> state.is(BlockTags.LOGS);
         };
     }
